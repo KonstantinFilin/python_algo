@@ -23,6 +23,10 @@ def test_gcd_euclidean_mod():
     for a, b, o in gcd_fixtures():
         assert gcd_euclidean_mod(a, b)[0] == o
 
+def test_gcd_euclidean_mod2():
+    for a, b, o in gcd_fixtures():
+        assert gcd_euclidean_mod2(a, b)== o
+
 
 def test_gcd_euclidean_subtraction():
     for a, b, o in gcd_fixtures():

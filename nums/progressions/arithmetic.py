@@ -1,32 +1,42 @@
+import sys
 
-def arithmetic(a1, d, n = 10):
-    items = [a1]
 
-    for i in range(2, n + 1):
-        items.append(a1 + (i - 1) * d)
+class Arithmetic:
 
-    sum1 = n * (items[0] + items[-1]) / 2
+    def __init__(self, a1: int):
+        self.a1 = a1
 
-    return items, sum1
+    def get_item(self, d: int, n: int) -> int:
+        return self.a1 + d * (n - 1)
+
+    def get_sum(self, an: int, n: int) -> int | float:
+        return ((self.a1 + an) * n) / 2
+
+def print_help():
+    print("Usage (An item): python " + sys.argv[0] + " i <a1> <d> <n>")
+    print("Usage (sum of n items): python " + sys.argv[0] + " s <a1> <an> <n>")
 
 
 if __name__ == "__main__":
-    import sys
 
-    if len(sys.argv) < 3:
-        print("Usage: python " + sys.argv[0] + " a1 d n=10")
+    if len(sys.argv) < 4:
+        print_help()
         exit(1)
 
-    a1 = int(sys.argv[1])
-    d = int(sys.argv[2])
-    n = 10
+    a1 = int(sys.argv[2])
+    mode = sys.argv[1]
+    ap = Arithmetic(a1)
 
-    if len(sys.argv) >= 4:
-        n = int(sys.argv[3])
+    if mode == "i":
+        d = int(sys.argv[3])
+        n = int(sys.argv[4])
+        print(ap.get_item(d,n))
+    elif mode == "s":
+        an = int(sys.argv[3])
+        n = int(sys.argv[4])
+        print(ap.get_sum(an,n))
+    else:
+        print_help()
+        exit(2)
 
-    ans = arithmetic(a1, d, n)
 
-    print("Items: ")
-    print(ans[0])
-    print("Sum: ")
-    print(ans[1])

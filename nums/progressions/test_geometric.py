@@ -1,16 +1,27 @@
-from geometric import geometric
+from geometric import Geometric
 
 
 def test_geometric():
-    ans1 = geometric(2, 2, 10)
-    assert ans1[0] == [2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0, 1024.0]
-    assert ans1[1] == 2046
+    gp1 = Geometric(2, 2)
+    assert gp1.get_item(10) == 1024.0
+    assert gp1.get_sum(10) == 2046
 
-    ans2 = geometric(3, 3)
-    assert ans2[0] == [3.0, 9.0, 27.0, 81.0, 243.0, 729.0, 2187.0, 6561.0, 19683.0, 59049.0]
-    assert ans2[1] == 88572.0
+    gp2 = Geometric(3, 3)
+    assert gp2.get_item(10) == 59049
+    assert gp2.get_sum(10) == 88572
 
-    ans3 = geometric(4, 5)
-    assert ans3[0] == [4.0, 20.0, 100.0, 500.0, 2500.0, 12500.0, 62500.0, 312500.0, 1562500.0, 7812500.0]
-    assert ans3[1] == 9765624.0
+    gp3 = Geometric(4, 5)
+    assert gp3.get_item(10) == 7812500
+    assert gp3.get_sum(10) == 9765624
+
+    gp4 = Geometric(5, 2)
+    assert gp4.get_item(10) ==2560
+    assert gp4.get_sum(10) == 5115
+
+    gp5 = Geometric(1, 0.5)
+    assert gp5.get_sum_infinity() == 2
+
+    gp6 = Geometric(0.5, 0.5)
+    assert gp6.get_sum_infinity() == 1
+
 

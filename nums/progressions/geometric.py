@@ -1,32 +1,57 @@
+import sys, math
 
-def geometric(b1, q, n = 10):
-    items = [b1]
 
-    for i in range(2, n + 1):
-        items.append(b1 * q**(i - 1))
+class Geometric:
 
-    sum1 = b1 * (1 - q**n) / (1 - q)
+    def __init__(self, a1: float, q: float) -> None:
+        self.a1 = a1
+        self.q = q
 
-    return items, sum1
+    def get_item(self, n: int) -> float:
+        return self.a1 * math.pow(self.q, n - 1)
+
+    def get_sum(self, n: int) -> float:
+        if self.q == 1:
+            return  n * self.a1
+
+        an = self.get_item(n)
+        return (an * self.q - self.a1) / (self.q - 1)
+
+    def get_sum_infinity(self) -> float:
+        if self.q == 1:
+            return  float("inf")
+
+        return self.a1 / (1 - self.q)
+
+def print_help():
+    print("Usage (An item): python " + sys.argv[0] + " i <a1> <q> <n>")
+    print("Usage (sum of n items): python " + sys.argv[0] + " s <a1> <q> <n>")
+    print("Usage (sum of infinity items): python " + sys.argv[0] + " si <a1> <q>")
 
 
 if __name__ == "__main__":
-    import sys
 
     if len(sys.argv) < 3:
-        print("Usage: python " + sys.argv[0] + " b1 q n=10")
+        print_help()
         exit(1)
 
-    b1 = float(sys.argv[1])
-    q = float(sys.argv[2])
-    n = 10
+    mode = sys.argv[1]
+    a1 = float(sys.argv[2])
+    q = float(sys.argv[3])
+    gp = Geometric(a1, q)
 
-    if len(sys.argv) >= 4:
-        n = int(sys.argv[3])
+    if mode in ["i", "s"] and len(sys.argv) < 4:
+        print_help()
+        exit(2)
 
-    ans = geometric(b1, q, n)
-
-    print("Items: ")
-    print(ans[0])
-    print("Sum: ")
-    print(ans[1])
+    if mode == "i":
+        n = int(sys.argv[4])
+        print(gp.get_item(n))
+    elif mode == "s":
+        n = int(sys.argv[4])
+        print(gp.get_sum(n))
+    elif mode == "si":
+        print(gp.get_sum_infinity())
+    else:
+        print_help()
+        exit(3)

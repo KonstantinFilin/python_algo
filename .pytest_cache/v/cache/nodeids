@@ -30,6 +30,7 @@
   "nums/test_gcd.py::test_gcd_binary_recursive",
   "nums/test_gcd.py::test_gcd_euclidean_extended",
   "nums/test_gcd.py::test_gcd_euclidean_mod",
+  "nums/test_gcd.py::test_gcd_euclidean_mod2",
   "nums/test_gcd.py::test_gcd_euclidean_subtraction",
   "nums/test_gcd.py::test_lcm",
   "nums/test_linear.py::test_linear",

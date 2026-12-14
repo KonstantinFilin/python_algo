@@ -37,6 +37,12 @@ def gcd_euclidean_mod(a, b):
 
     return a, log
 
+def gcd_euclidean_mod2(a, b):
+    while a%b!=0:
+        c = a % b
+        a = b
+        b = c
+    return b
 
 def gcd_euclidean_subtraction(a, b):
     log = [('a', 'b')]
