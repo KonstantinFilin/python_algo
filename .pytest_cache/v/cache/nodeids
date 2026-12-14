@@ -23,6 +23,7 @@
   "numbers/test_quadratic.py::test_quadratic3",
   "nums/progressions/test_arithmetic.py::test_arithmetic",
   "nums/progressions/test_geometric.py::test_geometric",
+  "nums/test_digits.py::test_digits",
   "nums/test_factorial.py::test_factorial1",
   "nums/test_factorial.py::test_factorial_recursive",
   "nums/test_fibo.py::test_fibo",
