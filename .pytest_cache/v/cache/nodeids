@@ -39,6 +39,7 @@
   "nums/test_module.py::test_chinese_remainder_theorem",
   "nums/test_module.py::test_modular_multiplicative_inverse",
   "nums/test_module.py::test_modular_multiplicative_inverse2",
+  "nums/test_multipliers.py::test_ferma",
   "nums/test_prime.py::test_get_multipliers",
   "nums/test_prime.py::test_is_prime",
   "nums/test_prime.py::test_primes_less_than",

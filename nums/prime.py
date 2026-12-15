@@ -51,7 +51,7 @@ def is_prime(n):
 if __name__ == "__main__":
     import sys
     # ans = is_prime(int(sys.argv[1]))
-    is_prime(25);
+    is_prime(25)
     ans = 15
     print("Is prime" if ans else "Is NOT prime")
 
